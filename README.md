@@ -43,3 +43,18 @@ python scripts/main.py
 ```
 4. **Revisar Resultados:**
 Al finalizar la ejecución, los archivos resultados.csv y gráfico_resultados.png se habrán generado automáticamente en la carpeta /resultados/.
+
+## 🔒 Como tarbajar desde Google Colab
+Para poder trabajar desde Google Colab debemos generar un PAT (Personal Access Token) para poder hacer el push. 
+Para esto debemos:
+1. Entrar a github ir Settings -> Developer settings -> Personal access tokens -> Fine-grained tokens -> Generar nuevo token -> Elegir el repositorio sobre el cual queremos trabajar y en permisos seleccionar 'Contents'.
+2. En Google Colab ir a Secrets -> Add new secret -> Ingresar el nombre de la variable de entorno (ej. TOKEN) y completar el valor.
+3. Con el siguiente snippet cargamos el TOKEN como una variable de entorno.
+```python
+from google.colab import userdata
+TOKEN = userdata.get('TOKEN')
+```
+4. Con el siguiente comando podemos hacer el push sin exponer nuestro token
+```bash
+!git push https://{TOKEN}@github.com/felipefhdl99/tp-2-oe-utn.git
+```
